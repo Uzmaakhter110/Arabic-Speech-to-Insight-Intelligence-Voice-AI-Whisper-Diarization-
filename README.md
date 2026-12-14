@@ -17,3 +17,20 @@ A production-oriented bilingual (**Arabic / English**) contact-center Voice AI p
    │         └─► 5 Classes: Fraud_Security_Urgent | Service_Outage_SLA | Churn_Cancellation_Risk | Billing_Dispute | Routine_Inquiry
    │
    └──► Pydantic v2 Bilingual CRM Handover Brief (EN Action + AR Summary + SLA Priority) ──► FastAPI / Docker
+Quickstart (FastAPI + Docker)
+Run Locally
+Bash
+pip install -r requirements.txt
+uvicorn app:app --host 0.0.0.0 --port 8000
+Run with Docker
+Bash
+docker build -t arabic-speech-to-insight .
+docker run -p 8000:8000 arabic-speech-to-insight
+Test Transcription Endpoint
+Bash
+curl -X POST "http://localhost:8000/v1/transcribe" \
+  -F "file=@call_audio/CALL-AR-02.wav"
+Author
+Uzma Akthar — Full Stack (RAG & Agentic) AI/ML Engineer
+GitHub: github.com/Uzmaakhter110
+LinkedIn: linkedin.com/in/uzma-akhtar-4666b35a
